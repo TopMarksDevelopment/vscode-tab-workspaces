@@ -1,0 +1,15 @@
+{
+    "compilerOptions": {
+        "module": "ESNext",
+        "target": "es2022",
+        "lib": ["es2022"],
+        "sourceMap": true,
+        "esModuleInterop": true,
+        "strict": true,
+        "moduleResolution": "bundler",
+        "types": ["mocha", "node"],
+        "noEmit": true
+    },
+    "include": ["./*.ts"],
+    "exclude": ["node_modules", "lib", "_site"]
+}

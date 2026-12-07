@@ -1,0 +1,52 @@
+name: Bug report
+description: A tab workspace does not save, open or follow your branches as it should.
+labels:
+    - bug
+body:
+    - type: input
+      id: version
+      attributes:
+          label: Extension version
+          description: From the Extensions view. Say if it is a pre-release.
+          placeholder: 0.1.0 (pre-release)
+      validations:
+          required: true
+    - type: input
+      id: vscode
+      attributes:
+          label: VS Code version and platform
+          placeholder: 1.116.0, Windows 11 x64
+      validations:
+          required: true
+    - type: textarea
+      id: what
+      attributes:
+          label: What happened, and what you expected
+      validations:
+          required: true
+    - type: textarea
+      id: steps
+      attributes:
+          label: Steps to reproduce
+          description: The tabs and editor groups you had open, and what you did.
+          placeholder: |
+              1. Open two files side by side
+              2. Create a tab workspace with "All"
+              3. ...
+      validations:
+          required: true
+    - type: textarea
+      id: settings
+      attributes:
+          label: Your `tabWorkspaces` settings
+          description: From your user and workspace settings, and whether the folder holds one Git repository or several.
+          render: jsonc
+    - type: textarea
+      id: log
+      attributes:
+          label: Log
+          description: >-
+              Anything from **Help > Toggle Developer Tools > Console**, or the
+              Extension Host log, that mentions Tab Workspaces. Remove anything
+              private.
+          render: text

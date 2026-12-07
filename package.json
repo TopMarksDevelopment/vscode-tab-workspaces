@@ -1,0 +1,359 @@
+{
+    "name": "top-marks-tab-workspaces",
+    "displayName": "Top Marks Tab Workspaces",
+    "description": "Save named sets of editor tabs and groups, and switch between them without rebuilding your editor layout",
+    "version": "0.1.0",
+    "preview": true,
+    "license": "MIT",
+    "publisher": "TopMarksDevelopment",
+    "icon": "images/icon-explorer.png",
+    "author": {
+        "name": "Glenn Marks",
+        "url": "https://github.com/glenn2223/"
+    },
+    "funding": [
+        {
+            "type": "github",
+            "url": "https://github.com/TopMarksDevelopment/vscode-tab-workspaces?sponsor"
+        },
+        {
+            "type": "paypal",
+            "url": "https://www.paypal.com/donate?hosted_button_id=5UFB62RB4AWNL"
+        },
+        {
+            "type": "ko-fi",
+            "url": "https://ko-fi.com/TopMarksDevelopment"
+        },
+        {
+            "type": "buymeacoffee",
+            "url": "https://www.buymeacoffee.com/TopMarksDevelopment"
+        },
+        {
+            "type": "fourthwall",
+            "url": "https://top-marks-development-shop.fourthwall.com/"
+        }
+    ],
+    "sponsor": {
+        "url": "https://github.com/TopMarksDevelopment/vscode-tab-workspaces?sponsor"
+    },
+    "homepage": "https://github.com/TopMarksDevelopment/vscode-tab-workspaces",
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/TopMarksDevelopment/vscode-tab-workspaces"
+    },
+    "bugs": {
+        "url": "https://github.com/TopMarksDevelopment/vscode-tab-workspaces/issues"
+    },
+    "engines": {
+        "vscode": "^1.116.0"
+    },
+    "categories": [
+        "Other"
+    ],
+    "keywords": [
+        "tabs",
+        "editor groups",
+        "workspace",
+        "layout",
+        "git branch"
+    ],
+    "capabilities": {
+        "untrustedWorkspaces": {
+            "supported": false
+        },
+        "virtualWorkspaces": true
+    },
+    "extensionKind": [
+        "workspace"
+    ],
+    "galleryBanner": {
+        "color": "#41205f",
+        "theme": "dark"
+    },
+    "main": "./out/extension.js",
+    "contributes": {
+        "configuration": {
+            "title": "Top Marks Tab Workspaces",
+            "properties": {
+                "tabWorkspaces.gitBranchMode": {
+                    "type": "string",
+                    "enum": [
+                        "prompt",
+                        "ignore",
+                        "carry",
+                        "branchSpecific"
+                    ],
+                    "enumDescriptions": [
+                        "Prompt on first branch switch to choose behavior",
+                        "Ignore branch switches entirely",
+                        "Bring tab workspaces with you when switching branches",
+                        "Each branch gets its own set of tab workspaces"
+                    ],
+                    "default": "prompt",
+                    "scope": "resource",
+                    "markdownDescription": "Controls how Tab Workspaces behave when switching Git branches.\n\nYou can also set this in your **User Settings** to apply the same behavior across all workspaces."
+                },
+                "tabWorkspaces.branchSwitchPolicy": {
+                    "type": "string",
+                    "enum": [
+                        "ask",
+                        "always"
+                    ],
+                    "enumDescriptions": [
+                        "Ask each time you switch branches",
+                        "Automatically apply the chosen branch mode"
+                    ],
+                    "default": "always",
+                    "scope": "resource",
+                    "markdownDescription": "When `#tabWorkspaces.gitBranchMode#` is `branchSpecific`, controls whether to ask each time or always apply automatically."
+                },
+                "tabWorkspaces.newBranchBootstrap": {
+                    "type": "string",
+                    "enum": [
+                        "ask",
+                        "fresh",
+                        "cloneCurrent"
+                    ],
+                    "enumDescriptions": [
+                        "Ask whether to start fresh or clone current tabs",
+                        "Start with no tab workspaces on a new branch",
+                        "Clone the current branch's tab workspaces to the new branch"
+                    ],
+                    "default": "ask",
+                    "scope": "resource",
+                    "markdownDescription": "When switching to a branch that has no saved tab workspaces, controls how to bootstrap them."
+                },
+                "tabWorkspaces.showBranchInTreeTitle": {
+                    "type": "boolean",
+                    "default": false,
+                    "scope": "resource",
+                    "markdownDescription": "Append the current Git branch name to the Tab Workspaces tree view title."
+                }
+            }
+        },
+        "commands": [
+            {
+                "command": "vscode-tab-workspaces.addTab",
+                "title": "Add tab to workspace",
+                "category": "Tab Workspaces"
+            },
+            {
+                "command": "vscode-tab-workspaces.addGroupOfTabs",
+                "title": "Add group to Tab Workspace",
+                "category": "Tab Workspaces"
+            },
+            {
+                "command": "vscode-tab-workspaces.addFileToWorkspace",
+                "title": "Add file to Tab Workspace",
+                "category": "Tab Workspaces"
+            },
+            {
+                "command": "vscode-tab-workspaces.create",
+                "title": "Create a new tab workspace",
+                "shortTitle": "Create Workspace",
+                "icon": "$(add)",
+                "category": "Tab Workspaces"
+            },
+            {
+                "command": "vscode-tab-workspaces.open",
+                "title": "Open",
+                "shortTitle": "Open a workspace",
+                "category": "Tab Workspaces",
+                "enablement": "viewItem != tabWorkspaceItem.active"
+            },
+            {
+                "command": "vscode-tab-workspaces.close",
+                "title": "Close",
+                "shortTitle": "Close active workspace",
+                "icon": "$(close)",
+                "category": "Tab Workspaces",
+                "enablement": "vscode-tab-workspaces.hasActiveWorkspace && (viewItem == tabWorkspaceItem.active || !viewItem)"
+            },
+            {
+                "command": "vscode-tab-workspaces.rename",
+                "title": "Rename",
+                "category": "Tab Workspaces"
+            },
+            {
+                "command": "vscode-tab-workspaces.delete",
+                "title": "Delete",
+                "category": "Tab Workspaces"
+            },
+            {
+                "command": "vscode-tab-workspaces.moveUp",
+                "title": "Move Up",
+                "category": "Tab Workspaces",
+                "enablement": "viewItem =~ /^tabWorkspaceItem/ && vscode-tab-workspaces.workspaceCount > 1"
+            },
+            {
+                "command": "vscode-tab-workspaces.moveDown",
+                "title": "Move Down",
+                "category": "Tab Workspaces",
+                "enablement": "viewItem =~ /^tabWorkspaceItem/ && vscode-tab-workspaces.workspaceCount > 1"
+            },
+            {
+                "command": "vscode-tab-workspaces.browseAllWorkspaces",
+                "title": "Browse All Workspaces",
+                "shortTitle": "All Workspaces",
+                "icon": "$(git-branch)",
+                "category": "Tab Workspaces",
+                "enablement": "vscode-tab-workspaces.hasCrossBranchData"
+            },
+            {
+                "command": "vscode-tab-workspaces.moveToCurrentBranch",
+                "title": "Move to Current Branch",
+                "category": "Tab Workspaces",
+                "enablement": "viewItem =~ /^tabWorkspaceCrossBranchItem/"
+            },
+            {
+                "command": "vscode-tab-workspaces.copyToCurrentBranch",
+                "title": "Copy to Current Branch",
+                "category": "Tab Workspaces",
+                "enablement": "viewItem =~ /^tabWorkspaceCrossBranchItem/"
+            },
+            {
+                "command": "vscode-tab-workspaces.deleteCrossBranchWorkspace",
+                "title": "Delete",
+                "category": "Tab Workspaces",
+                "enablement": "viewItem =~ /^tabWorkspaceCrossBranchItem/"
+            },
+            {
+                "command": "vscode-tab-workspaces.deleteAllFromBranch",
+                "title": "Delete All Workspaces from Branch",
+                "category": "Tab Workspaces",
+                "enablement": "viewItem == tabWorkspacesCrossBranchHeader"
+            }
+        ],
+        "views": {
+            "explorer": [
+                {
+                    "id": "tabWorkspaces",
+                    "name": "Tab Workspaces",
+                    "when": "workspaceFolderCount > 0",
+                    "icon": "images/explorer-icon-v3.svg",
+                    "contextualTitle": "Top Marks Tab Workspaces"
+                }
+            ]
+        },
+        "menus": {
+            "editor/title": [
+                {
+                    "when": "!activeEditorGroupEmpty",
+                    "command": "vscode-tab-workspaces.addGroupOfTabs"
+                }
+            ],
+            "editor/title/context": [
+                {
+                    "when": "!activeEditorGroupEmpty",
+                    "command": "vscode-tab-workspaces.addTab"
+                }
+            ],
+            "explorer/context": [
+                {
+                    "command": "vscode-tab-workspaces.addFileToWorkspace",
+                    "when": "resourceScheme == file && explorerResourceIsFolder == false"
+                }
+            ],
+            "view/title": [
+                {
+                    "command": "vscode-tab-workspaces.create",
+                    "when": "view == tabWorkspaces",
+                    "group": "navigation"
+                },
+                {
+                    "command": "vscode-tab-workspaces.close",
+                    "when": "view == tabWorkspaces",
+                    "group": "navigation"
+                },
+                {
+                    "command": "vscode-tab-workspaces.browseAllWorkspaces",
+                    "when": "view == tabWorkspaces && vscode-tab-workspaces.hasCrossBranchData",
+                    "group": "navigation"
+                }
+            ],
+            "view/item/context": [
+                {
+                    "command": "vscode-tab-workspaces.open",
+                    "when": "viewItem =~ /^tabWorkspaceItem/",
+                    "group": "tabWorkspace@1"
+                },
+                {
+                    "command": "vscode-tab-workspaces.close",
+                    "when": "viewItem =~ /^tabWorkspaceItem/",
+                    "group": "tabWorkspace@2"
+                },
+                {
+                    "command": "vscode-tab-workspaces.rename",
+                    "when": "viewItem =~ /^tabWorkspaceItem/",
+                    "group": "tabWorkspace.manipulate@1"
+                },
+                {
+                    "command": "vscode-tab-workspaces.delete",
+                    "when": "viewItem =~ /^tabWorkspaceItem/",
+                    "group": "tabWorkspace.manipulate@2"
+                },
+                {
+                    "command": "vscode-tab-workspaces.moveUp",
+                    "when": "viewItem =~ /^tabWorkspaceItem/",
+                    "group": "tabWorkspace.movement@1"
+                },
+                {
+                    "command": "vscode-tab-workspaces.moveDown",
+                    "when": "viewItem =~ /^tabWorkspaceItem/",
+                    "group": "tabWorkspace.movement@2"
+                },
+                {
+                    "command": "vscode-tab-workspaces.moveToCurrentBranch",
+                    "when": "viewItem =~ /^tabWorkspaceCrossBranchItem/",
+                    "group": "tabWorkspaceCrossBranch@1"
+                },
+                {
+                    "command": "vscode-tab-workspaces.copyToCurrentBranch",
+                    "when": "viewItem =~ /^tabWorkspaceCrossBranchItem/",
+                    "group": "tabWorkspaceCrossBranch@2"
+                },
+                {
+                    "command": "vscode-tab-workspaces.deleteCrossBranchWorkspace",
+                    "when": "viewItem =~ /^tabWorkspaceCrossBranchItem/",
+                    "group": "tabWorkspaceCrossBranch@3"
+                },
+                {
+                    "command": "vscode-tab-workspaces.deleteAllFromBranch",
+                    "when": "viewItem == tabWorkspacesCrossBranchHeader",
+                    "group": "tabWorkspaceCrossBranch@1"
+                }
+            ]
+        }
+    },
+    "scripts": {
+        "vscode:prepublish": "node ./src/test/clean.js out && npm run lint && npm run rollup",
+        "pretest": "node ./src/test/clean.js out && tsc -p ./src/tsconfig.tests.json && npm run rollup-testing",
+        "test": "vscode-test",
+        "lint": "eslint ./src/",
+        "format": "prettier --write .",
+        "format:check": "prettier --check .",
+        "watch": "rollup --configPlugin @rollup/plugin-typescript --config rollup.config.ts --watch",
+        "rollup": "rollup --config rollup.config.ts --configPlugin @rollup/plugin-typescript",
+        "rollup-testing": "rollup --config rollup.config.ts --configPlugin @rollup/plugin-typescript --environment TESTING"
+    },
+    "devDependencies": {
+        "@rollup/plugin-commonjs": "^29.1.0",
+        "@rollup/plugin-node-resolve": "^16.0.3",
+        "@rollup/plugin-terser": "^1.1.0",
+        "@rollup/plugin-typescript": "^12.3.1",
+        "@types/mocha": "^10.0.10",
+        "@types/node": "^25.9.12",
+        "@types/vscode": "^1.116.0",
+        "@typescript-eslint/eslint-plugin": "^8.74.0",
+        "@typescript-eslint/parser": "^8.74.0",
+        "@vscode/test-cli": "^0.0.15",
+        "@vscode/test-electron": "^3.1.0",
+        "@vscode/vsce": "^4.1.1",
+        "eslint": "^10.16.0",
+        "ovsx": "^1.4.0",
+        "prettier": "^3.10.2",
+        "rollup": "^4.70.0",
+        "tslib": "^2.9.1",
+        "typescript": "^6.0.3"
+    }
+}

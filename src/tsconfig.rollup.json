@@ -1,0 +1,16 @@
+{
+    "compilerOptions": {
+        "module": "ESNext",
+        "target": "es2022",
+        "outDir": "../out",
+        "lib": ["es2022"],
+        "types": ["node"],
+        "sourceMap": true,
+        "esModuleInterop": true,
+        "strict": true,
+        "moduleResolution": "bundler",
+        "rootDir": "./"
+    },
+    "include": ["./extension.ts"],
+    "exclude": ["node_modules"]
+}

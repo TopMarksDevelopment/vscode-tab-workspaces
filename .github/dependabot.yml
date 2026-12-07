@@ -1,0 +1,34 @@
+# Monthly version updates for npm packages and the workflows' actions, against `main`. Security
+# updates are opened as advisories are published, whatever this file says.
+version: 2
+updates:
+    - package-ecosystem: npm
+      directory: /
+      schedule:
+          interval: monthly
+      groups:
+          development-dependencies:
+              dependency-type: development
+      open-pull-requests-limit: 10
+      ignore:
+          # Must not be newer than `engines.vscode` in package.json, or vsce refuses to package and
+          # code could use an API the oldest supported VS Code lacks. Raise it with `engines.vscode`
+          # and the version `.vscode-test.mjs` tests against.
+          - dependency-name: '@types/vscode'
+          # The extension host runs the Node.js that VS Code ships, not the newest; a newer major of the
+          # types would let code use APIs it lacks.
+          - dependency-name: '@types/node'
+            update-types: ['version-update:semver-major']
+          # typescript-eslint supports TypeScript below 6.1 only.
+          - dependency-name: 'typescript'
+            update-types:
+                ['version-update:semver-minor', 'version-update:semver-major']
+
+    - package-ecosystem: github-actions
+      directory: /
+      schedule:
+          interval: monthly
+      groups:
+          actions:
+              patterns:
+                  - '*'

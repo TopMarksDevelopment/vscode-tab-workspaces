@@ -1,0 +1,12 @@
+# Only what the extension needs at run time, and the pages the Marketplace shows, are packaged.
+# Everything is left out, then each shipped file is let back in by name.
+**
+!out/extension.js
+!images/icon-explorer.png
+!images/explorer-icon-v3.svg
+!docs/settings.md
+!package.json
+!README.md
+!CHANGELOG.md
+!LICENSE
+!SECURITY.md
